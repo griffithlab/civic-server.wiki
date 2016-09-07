@@ -14,6 +14,16 @@ Instance type | hvm:ebs
 Release | August, 2016
 
 ##Configuring an initial EC2 instance
-The following steps follow the steps of the Amazon instance creation wizard in the EC2 management console.
+The following steps follow the steps of the Amazon instance creation wizard in the EC2 management console. The image in step 1 is only available in us-west-2 (Oregon), please ensure that your console is searching the correct region (top toolbar, right).
 
-1. Select the `AMIs` submenu on the EC2 console (left toolbar, under `Images`). Search Public images for `AMI ID : ami-20be7540`. Right click on the result from this search and select `Launch`.
+1. **Select an AMI:** Select the `AMIs` submenu on the EC2 console (left toolbar, under `Images`). Search Public images for `AMI ID : ami-20be7540`. Right click on the result from this search and select `Launch`.
+2. **Choose an instance type:** Choose the `t2.medium` instance type. _Note: this instance type is only needed for installing and configuring the AMI. Once the AMI has been created, subsequent instances used for CIViC development may be of type_ `t2.micro`.
+3. **Configure Instance Details:** The default values on this page may be used. `Protect against accidental termination` is a recommended, but not necessary, option to select.
+4. **Add Storage:** Only a root volume is necessary. The default values of `8GiB` and `Magnetic` are recommended.
+5. **Tag Instance:** Add labels to your instance. [Go here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html?icmpid=docs_ec2_console) for more information about tagging EC2 resources.
+6. **Configure Security Group:** Create or select a security group with the following inbound rules:
+Type | Protocol | Port Range | Source
+---|---|---|---
+SSH|TCP|22|0.0.0.0/0
+Custom TCP Rule|TCP|3001|0.0.0.0/0
+Custom TCP Rule|TCP|3000|0.0.0.0/0
