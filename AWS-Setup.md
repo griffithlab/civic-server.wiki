@@ -30,4 +30,127 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 7. **Select a key pair for access:** Select an existing key pair or create a new one. See the [Amazon documentation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) for more information on this subject.
 
 ##Update instance and install Debian packages
-After [configuring and initializing the instance](#configuring-an-initial-ec2-instance)
+
+1. After [configuring and initializing the instance](#configuring-an-initial-ec2-instance), [Log into the running instance](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html).
+2. Update the pre-installed system packages
+
+   ```
+   sudo apt-get update
+   sudo apt-get upgrade
+   ```
+3. Install basic tools and libraries
+
+
+   ```
+sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev emacs24
+   ```
+4. Configure git
+
+   ```
+   git config --global core.editor vim
+   ```
+5. Install rbenv
+
+   ```
+   cd
+   git clone https://github.com/rbenv/rbenv.git ~/.rbenv
+   echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+   echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+   exec $SHELL
+
+   git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
+   echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+   exec $SHELL
+   ```
+6. Install ruby
+
+   ```
+   rbenv install 2.3.1
+   rbenv global 2.3.1
+   ```
+7. Install bundler
+
+   ```
+   gem install bundler
+   rbenv rehash
+   ```
+8. Install Node
+
+   ```
+   curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+   sudo apt-get install nodejs
+   ```
+9. Install rails
+
+   ```
+   gem install rails -v 4.2.6
+   rbenv rehash
+   ```
+10. Install and configure postgresql
+
+   ```
+   sudo sh -c "echo 'deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main' > /etc/apt/sources.list.d/pgdg.list"
+   wget --quiet -O - http://apt.postgresql.org/pub/repos/apt/ACCC4CF8.asc | sudo apt-key add -
+   sudo apt-get update
+   sudo apt-get install postgresql-common
+   sudo apt-get install postgresql-9.5 libpq-dev
+
+   sudo -u postgres createuser ubuntu -s
+   sudo -u postgres psql
+     > \password ubuntu
+     > Enter new password: dev
+     > Enter it again: dev
+     > \q
+   sudo service postgresql restart
+   ```
+11. Install the CIViC server
+
+   ```
+   git clone https://github.com/genome/civic-server.git
+   
+   cd civic-server
+   bundle install
+   rbenv rehash
+   ```
+12. Configure rails to work with postgresql
+
+   ```
+   git update-index --assume-unchanged config/database.yml
+   
+   vi config/database.yml
+   ```
+   Add the **bolded** lines in the default settings at the top of the file:
+
+   adapter: posgresql
+   pool: 5
+   encoding: unicode
+   host: localhost
+   **username: ubuntu**
+   **password: dev**
+
+13. Update the CIViC server database
+
+   ```
+   rake db:create db:migrate
+
+   psql -d civic_development -f ~/civic-server/db/localdb.sql
+   ```
+14. Install the CIViC client
+
+   ```
+   cd
+   git clone https://github.com/genome/civic-client.git
+   cd civic-client
+   sudo npm install -g bower gulp
+   sudo npm install
+   sudo bower install --allow-root
+   sudo chown ubuntu -R ~/.config/
+   ```
+15. Configure the CIViC client
+
+   ```
+   git update-index --assume-unchanged gulp/server.js
+
+   vi gulp/server.js
+   ```
+   Change the host entry in the config from `127.0.0.1` to `0.0.0.0`
