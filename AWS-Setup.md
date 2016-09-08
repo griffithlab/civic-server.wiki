@@ -38,7 +38,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    sudo apt-get update
    sudo apt-get upgrade
    ```
-3. Install basic tools and libraries
+3. Install dependencies
 
 
    ```
