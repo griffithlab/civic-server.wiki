@@ -28,3 +28,6 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    SSH|TCP|22|0.0.0.0/0
    Custom TCP Rule|TCP|3000-3001|0.0.0.0/0
 7. **Select a key pair for access:** Select an existing key pair or create a new one. See the [Amazon documentation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) for more information on this subject.
+
+##Update instance and install Debian packages
+After [configuring and initializing the instance](#configuring-an-initial-ec2-instance)
