@@ -29,7 +29,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    Custom TCP Rule|TCP|3000-3001|0.0.0.0/0
 7. **Select a key pair for access:** Select an existing key pair or create a new one. See the [Amazon documentation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) for more information on this subject.
 
-##Update instance and install Debian packages
+##Update instance and install and configure dependencies
 
 1. After [configuring and initializing the instance](#configuring-an-initial-ec2-instance), [Log into the running instance](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html).
 2. Update the pre-installed system packages
@@ -38,7 +38,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    sudo apt-get update
    sudo apt-get upgrade
    ```
-3. Install dependencies
+3. Install Canonical repository dependencies
 
 
    ```
@@ -103,7 +103,9 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
      > \q
    sudo service postgresql restart
    ```
-11. Install the CIViC server
+
+## Install and configure the CIViC server
+1. Install the CIViC server
 
    ```
    git clone https://github.com/genome/civic-server.git
@@ -112,7 +114,7 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
    bundle install
    rbenv rehash
    ```
-12. Configure rails to work with postgresql
+2. Configure rails to work with postgresql
 
    ```
    git update-index --assume-unchanged config/database.yml
@@ -128,14 +130,16 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
    **username: ubuntu**  
    **password: dev**  
 
-13. Update the CIViC server database
+3. Update the CIViC server database
 
    ```
    rake db:create db:migrate
 
    psql -d civic_development -f ~/civic-server/db/localdb.sql
    ```
-14. Install the CIViC client
+
+##Install and configure the CIViC client
+1. Install the CIViC client
 
    ```
    cd
@@ -146,7 +150,7 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
    sudo bower install --allow-root
    sudo chown ubuntu -R ~/.config/
    ```
-15. Configure the CIViC client
+2. Configure the CIViC client
 
    ```
    git update-index --assume-unchanged gulp/server.js
