@@ -121,12 +121,12 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
    ```
    Add the **bolded** lines in the default settings at the top of the file:
 
-   adapter: posgresql
-   pool: 5
-   encoding: unicode
-   host: localhost
-   **username: ubuntu**
-   **password: dev**
+   adapter: posgresql  
+   pool: 5  
+   encoding: unicode  
+   host: localhost  
+   **username: ubuntu**  
+   **password: dev**  
 
 13. Update the CIViC server database
 
