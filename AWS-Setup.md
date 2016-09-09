@@ -31,7 +31,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 
 ##Update instance and install and configure dependencies
 
-1. After [configuring and initializing the instance](#configuring-an-initial-ec2-instance), [Log into the running instance](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html).
+1. After [configuring and initializing the instance](#configuring-an-initial-ec2-instance), [log into the running instance](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html).
 2. Update the pre-installed system packages
 
    ```
