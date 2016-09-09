@@ -158,3 +158,12 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
    vi gulp/server.js
    ```
    Change the host entry in the config from `127.0.0.1` to `0.0.0.0`
+
+##Create AMI
+1. **(Optional) Shut down the civic developer instance:** On the EC2 control panel `Instances` subpanel, right-click on the running civic developer instance, and select `Instance State` -> `Stop`.
+2. **Create image from the civic developer instance:** Right-click on the civic developer instance, and select `Image` -> `Create Image`. On the pop-up dialogue, add an image name and description, and then click `Create Image`.
+3. **Rename snapshot:** On creating an image, a new snapshot will be created. Find this in the `Snapshots` subpanel of the EC2 dashboard. Select the new image, hover over the name field, and select the ![pencil_edit](https://goo.gl/aFmw6D) icon that appears. Enter a new name that matches your image name from step 2.
+4. **(Optional) Make your AMI public:** In order to find your AMI from another AWS account, you will need to make the AMI public. In the `AMIs` subpanel of the EC2 dashboard, right-click on the newly created AMI and select `Modify Image Permissions`. Select the `Public` radio button, and press `Save`.
+
+##Next steps
+You now have recreated a copy of the CIViC developer AMI. From here, [launch instances](#) to start developing on CIViC!
