@@ -1,4 +1,4 @@
-Developers interested in contributing to the CIViC codebase will need to set up an environment for examining the effect of any changes made to the code. This guide details covers getting started on development quickly, from setting up your development environment to submitting your code through GitHub.
+Developers interested in contributing to the CIViC codebase will need to set up an environment for examining the effect of any changes made to the code. This guide details covers getting started on development quickly, from setting up your AWS development environment to submitting your code through GitHub.
 
 ##Set up development environment
 ###Boot up and connect to an AWS instance
@@ -41,7 +41,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 
    Using the GNU ssh utility, the command would look like this:  
    ```
-ssh -i /path/to/private_key.pem ubuntu@$PUBLIC_IP
+ssh -i /path/to/private_key.pem ubuntu@PUBLIC_IP
 ```
 
 ###Launching services
@@ -82,7 +82,7 @@ gulp serve
 [TIMESTAMP] LiveReload started on port 35729
 ```
 
-7. Test that the client is accessible over the web, by opening a web browser and navigating to `http://$INSTANCE_PUBLIC_IP:3001`
+7. Test that the client is accessible over the web, by opening a web browser and navigating to `http://INSTANCE_PUBLIC_IP:3001`
 
 8. Detach from `screen` by pressing `ctrl-a`, `ctrl-d`
 
@@ -90,6 +90,7 @@ gulp serve
 ####Configuring git and GitHub forks
 1. Fork the civic-server (https://github.com/genome/civic-server) and civic-client (https://github.com/genome/civic-server) GitHub repositories (see [how to fork a GitHub repository](https://help.github.com/articles/fork-a-repo/))
 2. In your [ssh session](#log-into-your-aws-ec2-instance), configure git to use your credentials:
+
    ```
 git config --global user.name "Your Name"
 git config --global user.email your.email@host.domain
@@ -97,16 +98,36 @@ git config --global user.email your.email@host.domain
 3. Add your forks as remotes using your GitHub username
    ```
 cd civic-server
-git remote add my_fork https://github.com/YOUR_USERNAME/civic-server.git
+git remote add FORK_NAME https://github.com/YOUR_USERNAME/civic-server.git
 cd ../civic-client
-git remote add my_fork https://github.com/YOUR_USERNAME/civic-client.git
+git remote add FORK_NAME https://github.com/YOUR_USERNAME/civic-client.git
 ```
 
 4. (optional) [Add SSH keys to your GitHub account](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/#platform-linux). **DO NOT DO THIS** if you are using a shared compute environment.
 
 ####Making changes
-Changes to the codebases for the server (in the `civic-server` directory) and the client (in the `civic-client` directory)
-  live changes
-  pushing to personal remote
-  pull requests
-  issue tracker
+Changes to the codebases for the server (in the `civic-server` directory) and the client (in the `civic-client` directory) are reflected live on `http://INSTANCE_PUBLIC_IP:3001`. Before you begin making changes, you should create a new branch in the corresponding directory:
+
+```
+git checkout -b FEATURE_NAME
+```
+You can read more about branching with git [here](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging).
+
+After you have made changes that you want to keep, commit them to the current branch and push to your GitHub fork:
+```
+git add -A
+git commit -m 'DESCRIPTION OF CHANGES'
+```
+
+Next, ensure that your changes do not conflict with other users' changes:
+```
+git pull origin master
+```
+If conflicts arise, see [this article](https://help.github.com/articles/resolving-a-merge-conflict-from-the-command-line/) on how to resolve them.
+
+Next, push your changes to GitHub:
+```
+git push -u FORK_NAME FEATURE_NAME
+```
+
+Finally, [submit your branch as a pull request](https://help.github.com/articles/creating-a-pull-request/), and work with the CIViC core developers to merge your code into CIViC.
