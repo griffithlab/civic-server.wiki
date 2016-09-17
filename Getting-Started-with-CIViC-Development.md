@@ -25,7 +25,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 
 ####Log into your AWS EC2 instance
 1. Navigate to the [`instances` page](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:sort=tag:Name) on the EC2 management console
-2. Locate the instance with the name tag designated in step 5 of [**Creating a new AWS instance from the CIViC AMI**](#creating-a-new-aws-instance-from-the-civic-ami)
+2. Locate the instance with the name tag designated in step 5 [above](#creating-a-new-aws-instance-from-the-civic-ami)
 3. Check if the instance state is `running`
  * If the state is `stopped`, right-click on the instance and select `Instance State -> Start`
  * Move on to step 4 once the instance state is `running`
