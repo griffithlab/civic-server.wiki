@@ -130,4 +130,11 @@ Next, push your changes to GitHub:
 git push -u FORK_NAME FEATURE_NAME
 ```
 
-Finally, [submit your branch as a pull request](https://help.github.com/articles/creating-a-pull-request/), and work with the CIViC core developers to merge your code into CIViC.
+Finally, [submit your feature branch as a pull request](https://help.github.com/articles/creating-a-pull-request/), and work with the CIViC core developers to merge your code into CIViC.
+
+When you are ready to work on a new feature, switch back to master, pull in changes, and start a new branch for the new feature:
+```
+git checkout master
+git pull origin master
+git checkout -b NEW_FEATURE_NAME
+```
