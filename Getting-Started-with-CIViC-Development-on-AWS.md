@@ -33,6 +33,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 5. Open a terminal (or ssh client software, such as PuTTY) and connect using the following:
 
    **ssh credentials**
+
    attribute | value
    ---|---
    username|ubuntu
