@@ -115,18 +115,10 @@ sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-
 2. Configure rails to work with postgresql
 
    ```
-   git update-index --assume-unchanged config/database.yml
-   
-   vi config/database.yml
+   sudo vi /etc/postgresql/9.5/main/pg_hba.conf
    ```
-   Add the **bolded** lines in the default settings at the top of the file:
 
-   adapter: posgresql  
-   pool: 5  
-   encoding: unicode  
-   host: localhost  
-   **username: ubuntu**  
-   **password: dev**  
+   Except for the first entry (`local all postgres peer`), Change `method` values from `peer` and `md5` to `trust`
 
 3. Update the CIViC server database
 
