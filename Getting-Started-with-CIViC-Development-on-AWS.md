@@ -3,7 +3,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 ##Set up development environment
 ###Boot up and connect to an AWS instance
 ####Creating a new AWS instance from the CIViC AMI
-1. Log into the AWS [EC2 management console](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2)
+1. Log into the AWS [EC2 management console]( https://364840684323.signin.aws.amazon.com/console)
 2. Navigate to the us-west-2 (Oregon) subdomain
 3. Search for the civic_dev_v2 AMI (put AMI # here once finalized)
 4. Right-click on the civic_dev_v2 AMI and select `Launch`
