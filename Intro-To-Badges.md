@@ -15,7 +15,7 @@ def self.badges
     {
       name: 'Commenter',
       tier: 'bronze',
-      description: 'Made their first comment.
+      description: 'Made their first comment.'
     }
   ]
 end
@@ -44,7 +44,7 @@ The bronze, silver, and gold badge tiers all share common images (much like Stac
 ```
 
 ## Awarding Badges
-The conditions for awarding badges are defined in `app/models/badges/rules.rb`. They take the form of a call to the `grant` method. The first argument is the `name` of the badge to award. This must match the name field from a badge in the definitions file. The next argument is a hash with a single key: `on`. The value is either a single controller action, or an array of them. This specifies which requests will trigger a check for this particular badge. The final argument is a block (which itself takes two arguments - the `user` that triggered the request and the `params` to that request. This block should return a truthy value if the badge should be awarded.
+The conditions for awarding badges are defined in `app/models/badges/rules.rb`. They take the form of a call to the `grant` method. The first argument is the `name` of the badge to award. This must match the name field from a badge in the definitions file. The next argument is a hash with a single key: `on`. The value is either a single controller action, or an array of them. This specifies which requests will trigger a check for this particular badge. The final argument is a block which itself takes two arguments - the `user` that triggered the request and the `params` to that request. This block should return a truthy value if the badge should be awarded.
 
 ```ruby
 grant 'Commenter', on: ['gene_comments#create', 'variant_comments#create`] do |user, params|
