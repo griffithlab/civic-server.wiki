@@ -36,9 +36,11 @@ The bronze, silver, and gold badge tiers all share common images (much like Stac
   tier: 'special',
   description: 'Attended the NKI Hackathon in Amsterdam',
   additional_fields: {
-    x128: '/public/badges/nki_128.png',
-    x64: '/public/badges/nki_64.png',
-    #etc
+    image_urls: {
+      x128: '/public/badges/nki_128.png',
+      x64: '/public/badges/nki_64.png',
+      #etc
+    }
   }
 }
 ```
