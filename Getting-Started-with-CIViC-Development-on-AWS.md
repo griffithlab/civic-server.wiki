@@ -161,3 +161,17 @@ git checkout master
 git pull origin master
 git checkout -b NEW_FEATURE_NAME
 ```
+
+####Configuring the CIViC dev instance to allow a generic login
+In your instance, go to `/api/auth/developer`. You should then be presented with a login form, where you can login as any generic user. If you want admin privileges, you’ll need to use the rails console. To set that up you can do the following:
+
+```
+cd civic-server
+rails c
+```
+
+Then, on the console prompt:
+```
+user = User.last
+user.make_admin!
+```
