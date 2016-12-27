@@ -174,4 +174,5 @@ Then, on the console prompt:
 ```
 user = User.last
 user.make_admin!
+exit
 ```
