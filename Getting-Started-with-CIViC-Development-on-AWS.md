@@ -5,8 +5,8 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 ####Creating a new AWS instance from the CIViC AMI
 1. Log into the AWS [EC2 management console](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2)
 2. Navigate to the us-west-2 (Oregon) subdomain
-3. Navigate to Images->AMIs and search Public Images for the `civic_dev_v2` AMI (ami-1715bb77)
-4. Right-click on the civic_dev_v2 AMI and select `Launch`
+3. Navigate to Images->AMIs and search 'Public images' for the 'civic_dev_v2' AMI (ami-1715bb77)
+4. Right-click on the civic_dev_v2 AMI and select 'Launch'
 5. The recommended configuration follows, with unmentioned attributes left at defaults:  
 
    **Configuration**
