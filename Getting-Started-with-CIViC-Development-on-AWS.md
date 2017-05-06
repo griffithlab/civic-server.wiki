@@ -42,43 +42,43 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 
    Using the GNU ssh utility, the command would look like this:  
    ```
-ssh -i /path/to/private_key.pem ubuntu@PUBLIC_IP
-```
+   ssh -i /path/to/private_key.pem ubuntu@PUBLIC_IP
+   ```
 
 ### Launching services
 1. From your [ssh session](#log-into-your-aws-ec2-instance), launch `screen` (more [about screen](https://www.gnu.org/software/screen/manual/screen.html)):  
-   ```
+```
 screen -S civic-server
 ```
 
 2. Change to the `civic-server` directory, update the server, and launch it
-   ```
+```
 cd civic-server
 git pull origin master
 rails s -b 0.0.0.0
 ```
 
 3. Verify that the server has started correctly (the following text is displayed):
-   ```
+```
 [TIMESTAMP] INFO  WEBrick 1.3.1
 [TIMESTAMP] INFO  ruby 2.3.1 (2016-04-26) [x86_64-linux]
 [TIMESTAMP] INFO  WEBrick::HTTPServer#start: pid=2701 port=3000
 ```
 
 4. Detach from `screen` by pressing `ctrl-a`, `ctrl-d`, and start a new `screen` for the client:
-   ```
+```
 screen -S civic-client
 ```
 
 5. Change to the `civic-client` directory, update the client, and launch it
-   ```
+```
 cd civic-client
 git pull origin master
 gulp serve
 ```
 
 6. Verify that the client has started correctly (the following text is displayed):
-   ```
+```
 [TIMESTAMP] Server started http://0.0.0.0:3001
 [TIMESTAMP] LiveReload started on port 35729
 ```
@@ -92,7 +92,7 @@ gulp serve
 1. Fork the civic-server (https://github.com/genome/civic-server) and civic-client (https://github.com/genome/civic-client) GitHub repositories (see [how to fork a GitHub repository](https://help.github.com/articles/fork-a-repo/))
 2. In your [ssh session](#log-into-your-aws-ec2-instance), configure git to use your credentials:
 
-   ```
+```
 git config --global user.name "Your Name"
 git config --global user.email your.email@host.domain
 ```
@@ -103,7 +103,7 @@ After completing these steps, all that remains is linking to these forks as _rem
 _For users **WITH** 2-factor authentication enabled that are **NOT** sharing login credentials for their AWS instance, consider [using SSH](#configuring-git-remotes-for-github-over-ssh-advanced-users) instead._
 
 1. Add your forks as remotes using your GitHub username
-   ```
+```
 cd civic-server
 git remote add FORK_NAME https://github.com/YOUR_USERNAME/civic-server.git
 cd ../civic-client
@@ -119,7 +119,7 @@ git remote add FORK_NAME https://github.com/YOUR_USERNAME/civic-client.git
 _**WARNING**: If you are sharing your login credentials to your AWS instance, **DO NOT USE THIS METHOD**_
 
 1. Add your forks as remotes using your GitHub username
-   ```
+```
 cd civic-server
 git remote add FORK_NAME git@github.com:YOUR_USERNAME/civic-server.git
 cd ../civic-client
