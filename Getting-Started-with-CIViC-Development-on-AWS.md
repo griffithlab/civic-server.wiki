@@ -1,8 +1,8 @@
 Developers interested in contributing to the CIViC codebase will need to set up an environment for examining the effect of any changes made to the code. This guide details covers getting started on development quickly, from setting up your AWS development environment to submitting your code through GitHub.
 
-##Set up development environment
-###Boot up and connect to an AWS instance
-####Creating a new AWS instance from the CIViC AMI
+## Set up development environment
+### Boot up and connect to an AWS instance
+#### Creating a new AWS instance from the CIViC AMI
 1. Log into the AWS [EC2 management console](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2)
 2. Navigate to the us-west-2 (Oregon) subdomain
 3. Navigate to Images->AMIs and search 'Public images' for the 'civic_dev_v2' AMI (ami-1715bb77)
@@ -23,7 +23,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 6. Create or select an existing SSH key. See the [Amazon documentation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) for more information on this subject
 7. Launch instance
 
-####Log into your AWS EC2 instance
+#### Log into your AWS EC2 instance
 1. Navigate to the [`instances` page](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:sort=tag:Name) on the EC2 management console
 2. Locate the instance with the name tag designated in step 5 [above](#creating-a-new-aws-instance-from-the-civic-ami)
 3. Check if the instance state is `running`
@@ -45,7 +45,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
 ssh -i /path/to/private_key.pem ubuntu@PUBLIC_IP
 ```
 
-###Launching services
+### Launching services
 1. From your [ssh session](#log-into-your-aws-ec2-instance), launch `screen` (more [about screen](https://www.gnu.org/software/screen/manual/screen.html)):  
    ```
 screen -S civic-server
@@ -87,8 +87,8 @@ gulp serve
 
 8. Detach from `screen` by pressing `ctrl-a`, `ctrl-d`
 
-###Contributing code
-####Configuring git and GitHub forks
+### Contributing code
+#### Configuring git and GitHub forks
 1. Fork the civic-server (https://github.com/genome/civic-server) and civic-client (https://github.com/genome/civic-client) GitHub repositories (see [how to fork a GitHub repository](https://help.github.com/articles/fork-a-repo/))
 2. In your [ssh session](#log-into-your-aws-ec2-instance), configure git to use your credentials:
 
@@ -99,7 +99,7 @@ git config --global user.email your.email@host.domain
 
 After completing these steps, all that remains is linking to these forks as _remotes_ from your local git repository on your instance. This can be done via **https** (recommended) or **ssh**.
 
-####Configuring git remotes for GitHub over https (recommended)
+#### Configuring git remotes for GitHub over https (recommended)
 _For users **WITH** 2-factor authentication enabled that are **NOT** sharing login credentials for their AWS instance, consider [using SSH](#configuring-git-remotes-for-github-over-ssh-advanced-users) instead._
 
 1. Add your forks as remotes using your GitHub username
@@ -114,7 +114,7 @@ git remote add FORK_NAME https://github.com/YOUR_USERNAME/civic-client.git
 
   For instructions on creating a personal access token, go [here](https://help.github.com/articles/creating-an-access-token-for-command-line-use/#creating-a-token). Be sure to grant repo permissions for the token. Use this token as a password when accessing the remote repository using git on the command line.
 
-####Configuring git remotes for GitHub over ssh (advanced users)
+#### Configuring git remotes for GitHub over ssh (advanced users)
 
 _**WARNING**: If you are sharing your login credentials to your AWS instance, **DO NOT USE THIS METHOD**_
 
@@ -128,7 +128,7 @@ git remote add FORK_NAME git@github.com:YOUR_USERNAME/civic-client.git
 
 2. Add SSH keys from your AWS instance to your GitHub account using the [GitHub instructions](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/#platform-linux).
 
-####Making changes
+#### Making changes
 Changes to the codebases for the server (in the `civic-server` directory) and the client (in the `civic-client` directory) are reflected live on `http://INSTANCE_PUBLIC_IP:3001`. Before you begin making changes, you should create a new branch in the corresponding directory:
 
 ```
@@ -162,7 +162,7 @@ git pull origin master
 git checkout -b NEW_FEATURE_NAME
 ```
 
-####Configuring the CIViC dev instance to allow a generic login
+#### Configuring the CIViC dev instance to allow a generic login
 In your instance, go to `http://INSTANCE_PUBLIC_IP:3001/api/auth/developer`. You should then be presented with a login form, where you can login as any generic user. Enter a username and email address and submit. Once done return to `http://INSTANCE_PUBLIC_IP:3001`.
 
 If you want admin privileges, you’ll need to use the rails console. To set that up you can do the following:
