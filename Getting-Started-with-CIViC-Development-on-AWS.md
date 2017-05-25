@@ -14,6 +14,7 @@ Developers interested in contributing to the CIViC codebase will need to set up 
    Type|Tag|Security Group  
    ---|---|---  
    t2.micro|Name=civic_[username]|See **Security** table  
+   
    **Security**
 
    Type | Protocol | Port Range | Source
