@@ -71,6 +71,8 @@ rails s -b 0.0.0.0
 screen -S civic-client
 ```
 
+**Optional:** If you are not doing client development, you may skip steps 5-8, and instead direct your browser to `http://INSTANCE_PUBLIC_IP:3000` to test that the instance is working properly.
+
 5. Change to the `civic-client` directory, update the client, and launch it
 ```
 cd civic-client
