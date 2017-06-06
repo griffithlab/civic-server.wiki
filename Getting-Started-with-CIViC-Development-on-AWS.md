@@ -66,12 +66,12 @@ rails s -b 0.0.0.0
 [TIMESTAMP] INFO  WEBrick::HTTPServer#start: pid=2701 port=3000
 ```
 
+**Optional:** If you are not doing client development, you may skip steps 4-8, and instead direct your browser to `http://INSTANCE_PUBLIC_IP:3000` to test that the instance is working properly.
+
 4. Detach from `screen` by pressing `ctrl-a`, `ctrl-d`, and start a new `screen` for the client:
 ```
 screen -S civic-client
 ```
-
-**Optional:** If you are not doing client development, you may skip steps 5-8, and instead direct your browser to `http://INSTANCE_PUBLIC_IP:3000` to test that the instance is working properly.
 
 5. Change to the `civic-client` directory, update the client, and launch it
 ```
