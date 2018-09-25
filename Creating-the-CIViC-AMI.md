@@ -1,15 +1,13 @@
 This is a step-by-step guide to configuring a CIViC development [EC2 instance](https://en.wikipedia.org/wiki/Amazon_Elastic_Compute_Cloud) on Amazon Web Services (AWS). While we currently provide an [AMI](https://en.wikipedia.org/wiki/Amazon_Machine_Image) for the purpose of developing CIViC, this page provides developers with detailed knowledge of how that AMI was configured. This guide assumes familiarity with the AWS EC2 console. For more information about the console and setting up an account, please see the getting started guide.
 
 ## Initial AMI selection
-We selected the Canonical Ubuntu image ami-20be7540. This image was selected from [Canonical's AMI locator tool](https://cloud-images.ubuntu.com/locator/ec2/) for the following characteristics:
+We selected the Canonical Ubuntu image ami-0bbe6b35405ecebdb. This image was selected from [Canonical's AMI locator tool](https://cloud-images.ubuntu.com/locator/ec2/) for the following characteristics:
 
 Attribute | Value
 --- | ---
 Zone | us-west-2
-Version | 14.04 LTS
-Architecture | amd64
+Version | 18.04 LTS
 Instance type | hvm:ebs
-Release | August, 2016
 
 ## Configuring an initial EC2 instance
 The following steps follow the steps of the Amazon instance creation wizard in the EC2 management console. The image in step 1 is only available in us-west-2 (Oregon), please ensure that your console is searching the correct region (top toolbar, right).
@@ -37,13 +35,10 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    sudo apt-get upgrade
    ```
 3. Install Canonical repository dependencies
-
-
    ```
    sudo apt-get install curl git zlib1g-dev build-essential libssl1.0-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev libpq-dev
    ```
 4. Configure git
-
    ```
    git config --global core.editor vim
    ```
@@ -112,7 +107,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 2. Configure rails to work with postgresql
 
    ```
-   sudo vi /etc/postgresql/9.5/main/pg_hba.conf
+   sudo vi /etc/postgresql/10/main/pg_hba.conf
    ```
 
         # Database administrative login by Unix domain socket
