@@ -64,8 +64,8 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 6. Install ruby
 
    ```
-   rbenv install 2.3.1
-   rbenv global 2.3.1
+   rbenv install 2.3.7
+   rbenv global 2.3.7
    ```
 7. Install bundler
 
