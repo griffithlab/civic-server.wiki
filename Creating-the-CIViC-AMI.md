@@ -41,7 +41,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 
    ```
    sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 
-   libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev emacs24
+   libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev
    ```
 4. Configure git
 
