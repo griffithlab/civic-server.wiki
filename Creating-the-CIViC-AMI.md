@@ -131,7 +131,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    ```
    rake db:create db:migrate
 
-   psql -d civic_development -f ~/civic-server/db/localdb.sql
+   rake civic:load[force]
    ```
 
 ## Install and configure the CIViC client
