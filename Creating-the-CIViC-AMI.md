@@ -41,7 +41,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
 
    ```
    sudo apt-get install curl git zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 
-   libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev
+   libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev libpq-dev
    ```
 4. Configure git
 
@@ -73,26 +73,23 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    gem install bundler
    rbenv rehash
    ```
-8. Install Node
+8. Install Yarn
 
    ```
-   curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
-   sudo apt-get install nodejs
+   curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+   echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+   sudo apt-get update && sudo apt-get install yarn
    ```
 9. Install rails
 
    ```
-   gem install rails -v 4.2.6
+   gem install rails -v 4.2.10
    rbenv rehash
    ```
 10. Install and configure postgresql
 
      ```
-     sudo sh -c "echo 'deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main' > /etc/apt/sources.list.d/pgdg.list"
-     wget --quiet -O - http://apt.postgresql.org/pub/repos/apt/ACCC4CF8.asc | sudo apt-key add -
-     sudo apt-get update
-     sudo apt-get install postgresql-common
-     sudo apt-get install postgresql-9.5 libpq-dev
+     sudo apt-get install postgresql-common postgresql
 
      sudo -u postgres createuser ubuntu -s
      sudo -u postgres psql
