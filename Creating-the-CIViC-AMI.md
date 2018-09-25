@@ -122,6 +122,10 @@ The following steps follow the steps of the Amazon instance creation wizard in t
         # IPv6 local connections:
         host    all             all             ::1/128                 trust
 
+   ```
+   sudo service postgresql restart
+   ```
+
 3. Update the CIViC server database
 
    ```
