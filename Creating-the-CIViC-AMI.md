@@ -36,7 +36,7 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    ```
 3. Install Canonical repository dependencies
    ```
-   sudo apt-get install curl git zlib1g-dev build-essential libssl1.0-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev libpq-dev
+   sudo apt-get install curl git zlib1g-dev build-essential libssl1.0-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev libpq-dev python
    ```
 4. Configure git
    ```
@@ -73,6 +73,9 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
    echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
    sudo apt-get update && sudo apt-get install yarn
+
+   echo 'export PATH="/home/ubuntu/.yarn/bin:$PATH"' >> ~/.bashrc
+   exec $SHELL
    ```
 9. Install rails
 
@@ -141,10 +144,10 @@ The following steps follow the steps of the Amazon instance creation wizard in t
    cd
    git clone https://github.com/genome/civic-client.git
    cd civic-client
-   sudo npm install -g bower gulp
-   sudo npm install
-   sudo bower install --allow-root
-   sudo chown ubuntu -R ~/.config/
+   yarn install
+   yarn global add bower
+   bower install
+   yarn global add gulp
    ```
 2. Configure the CIViC client
 
